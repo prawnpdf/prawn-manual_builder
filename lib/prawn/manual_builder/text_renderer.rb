@@ -5,6 +5,8 @@ require 'uri'
 module Prawn
   module ManualBuilder
     class TextRenderer
+      URL_REGEXP = URI::RFC2396_Parser.new.make_regexp(%w[http https]).freeze
+
       def initialize(doc, &text)
         @doc = doc
         @text = text
@@ -149,7 +151,7 @@ module Prawn
       def extra_markup(str)
         str
           .gsub(%r{<code>([^<]+?)</code>}, '<font name="Iosevka"><b>\1</b></font>') # Process the <code> tags
-          .gsub(URI::RFC2396_PARSER.make_regexp(%w[http https])) do |match|
+          .gsub(URL_REGEXP) do |match|
             # Process the links
             %(<color rgb="#{BLUE}"><link href="#{match}">#{match.gsub('/', "/#{Prawn::Text::ZWSP}")}</link></color>)
           end
