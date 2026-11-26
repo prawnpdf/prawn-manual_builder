@@ -34,7 +34,7 @@ Gem::Specification.new do |spec|
   end
 
   spec.required_ruby_version = '>= 2.7'
-  spec.add_dependency('prawn', '~> 2.4.0')
+  spec.add_dependency('prawn', '~> 2.5.0')
   spec.add_dependency('prism', '~> 1.0')
 
   spec.add_development_dependency('prawn-dev', '~> 0.7.0')
