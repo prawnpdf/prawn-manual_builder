@@ -12,6 +12,10 @@ Metrics/BlockLength:
     - manual/greetings/greetings.rb
     - lib/prawn/manual_builder/manual.rb
 
+Style/DirectiveScope:
+  Exclude:
+    - manual/**/*.rb
+
 Style/DocumentationMethod:
   Enabled: false
 
